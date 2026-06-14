@@ -4,9 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MTA Tools</title>
+    <style>
+body{body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
 
-<style>
-body{
+    background: linear-gradient(
+        180deg,
+        #4ec5ff 0%,
+        #66d9ff 35%,
+        #ffb347 100%
+    );
+}
+
+body::before{
+    content:"☀️";
+    position:fixed;
+    top:20px;
+    right:20px;
+    font-size:60px;
+    animation:floatSun 6s infinite ease-in-out;
+}
+
+@keyframes floatSun{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
+
+    padding:20px;
+    margin-bottom:20px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    font-size:40px;
+    text-shadow:2px 2px 10px rgba(0,0,0,.3);
+}
+
+input,button,textarea{
+    width:100%;
+    box-sizing:border-box;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+}
+
+button{
+    background:#00d4ff;
+    color:white;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+textarea{
+    background:rgba(0,0,0,.3);
+    color:#fff;
+}
     font-family: Arial, sans-serif;
     background:#121212;
     color:white;
@@ -151,4 +228,55 @@ function generateRemove(){
 </script>
 
 </body>
+   <div id="summerCar">🏎️</div>
+
+<style>
+#summerCar{
+    position:fixed;
+    bottom:40px;
+    left:-100px;
+    font-size:50px;
+    pointer-events:none;
+}
+
+.drive{
+    animation:driveAcross 12s linear;
+}
+
+@keyframes driveAcross{
+    from{
+        left:-100px;
+    }
+    to{
+        left:110%;
+    }
+}
+</style>
+
+<script>
+
+const icons = [
+    "🏎️",
+    "🚤",
+    "🏄",
+    "🌴"
+];
+
+setInterval(() => {
+
+    const car =
+    document.getElementById("summerCar");
+
+    car.innerHTML =
+    icons[Math.floor(Math.random()*icons.length)];
+
+    car.classList.remove("drive");
+
+    void car.offsetWidth;
+
+    car.classList.add("drive");
+
+}, 15000);
+
+</script> 
 </html>
